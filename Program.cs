@@ -63,7 +63,7 @@ namespace FileOrFolderInUse {
                             MessageBoxIcon.Warning
                         );
                     }
-                    else{
+                    else {
                         MessageBox.Show(
                             "File or folder is not currently in use.",
                             "Already Available",
