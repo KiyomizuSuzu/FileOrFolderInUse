@@ -14,7 +14,7 @@ C#で作った[WinForms](https://learn.microsoft.com/en-us/dotnet/desktop/winfor
 ```powershell
 FileOrFolderInUse "C:\Path\To\File.txt" "C:\Path\To\Directory"
 ```
-3. 該当プロセスを終了するかどうかをYes/Noで確認。<br><br><img src="UI.png" width="400" />
+3. 該当プロセスを終了するかどうかをYes/Noで確認。<br><br><img src="UI.avif" width="400" />
 ### 動作の流れ（フローチャート）
 ---
 ![Flowchart](FileOrFolderInUse.drawio.svg)
@@ -54,7 +54,7 @@ Add the following registry entries:
 ```powershell
 FileOrFolderInUse "C:\Path\To\File.txt" "C:\Path\To\Directory"
 ```
-3. Confirm Yes or No to close these processes or not. <br><br><img src="UI.png" width="400" />
+3. Confirm Yes or No to close these processes or not. <br><br><img src="UI.avif" width="400" />
 ### How it works (Flowchart)
 ---
 ![Flowchart](FileOrFolderInUse.drawio.svg)

@@ -224,35 +224,35 @@ namespace FileOrFolderInUse {
         private static Dictionary<int, (string Name, int Count)> Parse(string output) {
             Dictionary<int, (string Name, int Count)> result = [];
             string[] lines = output.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
-                foreach (string line in lines) {
-                    bool notPid = !line.Contains("pid:");
-                    if (notPid) {
-                        continue;
-                    }
-                    else {
-                        string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                        string processName = parts.Length > 0 ? parts[0] : "unknown";
-                        for (int i = 0; i < parts.Length; i++) {
-                            bool hasPidValue = parts[i] == "pid:" && i + 1 < parts.Length;
-                            if (hasPidValue) {
-                                bool notValidPid = !int.TryParse(parts[i + 1], out int pid);
-                                if (notValidPid) {
-                                    break;
+            foreach (string line in lines) {
+                bool notPid = !line.Contains("pid:");
+                if (notPid) {
+                    continue;
+                }
+                else {
+                    string[] parts = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    string processName = parts.Length > 0 ? parts[0] : "unknown";
+                    for (int i = 0; i < parts.Length; i++) {
+                        bool hasPidValue = parts[i] == "pid:" && i + 1 < parts.Length;
+                        if (hasPidValue) {
+                            bool notValidPid = !int.TryParse(parts[i + 1], out int pid);
+                            if (notValidPid) {
+                                break;
+                            }
+                            else {
+                                bool foundPidEntry = result.TryGetValue(pid, out (string Name, int Count) value);
+                                if (foundPidEntry) {
+                                    result[pid] = (processName, value.Count + 1);
                                 }
                                 else {
-                                    bool foundPidEntry = result.TryGetValue(pid, out (string Name, int Count) value);
-                                    if (foundPidEntry) {
-                                        result[pid] = (processName, value.Count + 1);
-                                    }
-                                    else {
-                                        result[pid] = (processName, 1);
-                                    }
+                                    result[pid] = (processName, 1);
                                 }
                             }
                         }
                     }
                 }
-                return result;
+            }
+            return result;
         }
     }
 }
